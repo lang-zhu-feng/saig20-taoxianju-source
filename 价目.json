@@ -1,0 +1,170 @@
+[
+ {
+  "id": 0,
+  "name": "鱼籽炸酱面/粉",
+  "cents": 1800,
+  "unit": "碗",
+  "group": "拌面与粉",
+  "off": false
+ },
+ {
+  "id": 1,
+  "name": "蟹黄鱼籽炸酱面/粉",
+  "cents": 2800,
+  "unit": "碗",
+  "group": "拌面与粉",
+  "off": false
+ },
+ {
+  "id": 2,
+  "name": "牛肉炸酱面/粉",
+  "cents": 1800,
+  "unit": "碗",
+  "group": "拌面与粉",
+  "off": false
+ },
+ {
+  "id": 3,
+  "name": "香辣鸡肉酱面/粉",
+  "cents": 1300,
+  "unit": "碗",
+  "group": "拌面与粉",
+  "off": false
+ },
+ {
+  "id": 4,
+  "name": "菇干素炸酱面/粉",
+  "cents": 1300,
+  "unit": "碗",
+  "group": "拌面与粉",
+  "off": false
+ },
+ {
+  "id": 5,
+  "name": "猪肉炸酱面/粉",
+  "cents": 1300,
+  "unit": "碗",
+  "group": "拌面与粉",
+  "off": false
+ },
+ {
+  "id": 6,
+  "name": "鲜鱼高钙糊汤粉",
+  "cents": 800,
+  "unit": "碗",
+  "group": "汤粉与街坊面食",
+  "off": false
+ },
+ {
+  "id": 7,
+  "name": "特色酸辣面/粉",
+  "cents": 800,
+  "unit": "碗",
+  "group": "汤粉与街坊面食",
+  "off": false
+ },
+ {
+  "id": 8,
+  "name": "原汤面/粉",
+  "cents": 600,
+  "unit": "碗",
+  "group": "汤粉与街坊面食",
+  "off": false
+ },
+ {
+  "id": 9,
+  "name": "全料热干面/粉",
+  "cents": 600,
+  "unit": "碗",
+  "group": "汤粉与街坊面食",
+  "off": false
+ },
+ {
+  "id": 10,
+  "name": "特色老味凉面",
+  "cents": 800,
+  "unit": "碗",
+  "group": "汤粉与街坊面食",
+  "off": false
+ },
+ {
+  "id": 11,
+  "name": "虾仁烧梅",
+  "cents": 1500,
+  "unit": "4个",
+  "group": "现蒸烧梅",
+  "off": false
+ },
+ {
+  "id": 12,
+  "name": "财鱼烧梅",
+  "cents": 1200,
+  "unit": "4个",
+  "group": "现蒸烧梅",
+  "off": false
+ },
+ {
+  "id": 13,
+  "name": "香菇烧梅",
+  "cents": 800,
+  "unit": "4个",
+  "group": "现蒸烧梅",
+  "off": false
+ },
+ {
+  "id": 14,
+  "name": "蛋酒",
+  "cents": 300,
+  "unit": "碗",
+  "group": "饮品",
+  "off": false
+ },
+ {
+  "id": 15,
+  "name": "清酒",
+  "cents": 200,
+  "unit": "碗",
+  "group": "饮品",
+  "off": false
+ },
+ {
+  "id": 16,
+  "name": "绿豆汤",
+  "cents": 300,
+  "unit": "杯",
+  "group": "饮品",
+  "off": false
+ },
+ {
+  "id": 17,
+  "name": "豆奶",
+  "cents": 300,
+  "unit": "瓶",
+  "group": "饮品",
+  "off": false
+ },
+ {
+  "id": 18,
+  "name": "速冻虾仁烧梅",
+  "cents": 15000,
+  "unit": "斤",
+  "group": "速冻带回家",
+  "off": false
+ },
+ {
+  "id": 19,
+  "name": "速冻财鱼烧梅",
+  "cents": 12000,
+  "unit": "斤",
+  "group": "速冻带回家",
+  "off": false
+ },
+ {
+  "id": 20,
+  "name": "速冻香菇烧梅",
+  "cents": 8000,
+  "unit": "斤",
+  "group": "速冻带回家",
+  "off": false
+ }
+]

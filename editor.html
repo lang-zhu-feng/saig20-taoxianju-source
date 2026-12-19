@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>陶仙居｜改价与打印</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f0e4;color:#152f32;font:15px/1.5 "Noto Sans SC","Microsoft YaHei",sans-serif;margin:0}main{display:grid;grid-template-columns:minmax(400px,1fr) minmax(440px,1.25fr);gap:3vw;max-width:1320px;margin:auto;padding:24px}aside{position:sticky;top:18px;align-self:start}aside>svg{display:block;width:100%;max-height:94vh}h1{font-size:30px;margin:18px 0 4px}p{margin:8px 0}a{color:inherit}label,.row{display:grid;grid-template-columns:1fr 92px 55px;align-items:center;gap:12px;border-bottom:1px solid #ccc4af;padding:6px 0}.row{font-size:13px;color:#8c2b1e}input{font:inherit;border:1px solid #948569;background:#fffcf2;padding:5px;min-width:0}input[type=checkbox]{height:18px;accent-color:#b62a18}button{background:#152f32;border:0;color:#fffae8;font:inherit;font-weight:700;padding:9px 15px;cursor:pointer}button:first-child{background:#b62a18}button:last-child{color:#152f32;background:#e5d9b8}button:disabled{opacity:.45}#actions{margin:16px 0;display:flex;gap:8px;flex-wrap:wrap}#msg{font-size:14px;color:#a32e1c}.muted{opacity:.55}small{font-size:12px;color:#555}input:invalid{outline:2px solid red}
+@media(max-width:945px){main{display:block;padding:16px}aside{position:static}label{font-size:14px}}
+@page{size:297mm 420mm;margin:0}
+@media print{section{display:none}body,main,aside,aside>svg{width:297mm;height:420mm;max-height:none;margin:0;padding:0;display:block;position:static;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><main><section><a href="index.html">← 返回作品</a><h1>过早价目表</h1>
+<p>已按门店照片录入 21 项价格。勾选售罄会隐藏该行，速冻烧梅每斤 40 个。</p>
+<div class="row"><span>菜品及单位</span><span>单价（元）</span><span>售罄</span></div>
+<div id="items"></div><div id="actions"><button id="printer">打印 A3 / 存 PDF</button><button id="save">保存 SVG</button><button id="reset">恢复初始</button></div>
+<div id="msg" role="status"></div><p><small id="hint">改动仅保存在当前浏览器，调整后请另存文件。打印选择 A3、实际大小、无边距并关闭页眉页脚。</small></p>
+</section><aside><!--ART--></aside></main>
+<script>
+const $=s=>document.querySelector(s), key='taoxianju-menu-20-r4'
+const cash=n=>String(Number((n/100).toFixed(2)))
+let values=[]
+try{values=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+const rows=[...document.querySelectorAll('[data-dish]')]
+const controls=rows.map((g,i)=>{
+ const line=document.createElement('label'),unit=g.dataset.unit,name=g.dataset.name
+ line.innerHTML='<span></span><input type="text" maxlength="6" inputmode="decimal" placeholder="—" autocomplete="off"><input type="checkbox">'
+ const [n,v,c]=line.children
+ n.textContent=name+' · '+unit
+ v.setAttribute('aria-label',name+'单价');c.setAttribute('aria-label',name+'售罄')
+ v.value=values[i]?.price||cash(+g.dataset.cents);c.checked=!!values[i]?.off
+ $('#items').append(line)
+ return {line,v,c,g,unit}
+})
+function refresh(){
+ let ok=true,n=0
+ const shift=[0,0,0,0,0]
+ const state=controls.map(({line,v,c,g,unit},i)=>{
+ const price=v.value.trim(),off=c.checked
+ const valid=(/^(?:0|[1-9]\d{0,2})(?:\.\d{1,2})?$/.test(price)&&Number(price)>0)
+ v.setCustomValidity(valid?'':'请输入有效价格');v.disabled=off&&valid
+ if(!valid)ok=false
+ if(!off)n++
+ const group=i<6?0:i<11?1:i<14?2:i<18?3:4
+ g.setAttribute('transform','translate(0 '+(-shift[group])+')')
+ if(off)shift[group]+=63
+ line.classList.toggle('muted',off);g.setAttribute('display',off?'none':'inline')
+ const txt=g.querySelector('[data-price]')
+ txt.textContent=valid?price+' 元/'+unit:'待填写'
+ if(i===0||i===12)$('#hero'+i).textContent=off?'今日售罄':txt.textContent
+ txt.setAttribute('font-size',txt.textContent.length>8?'23':'28')
+ return {price,off}
+ })
+ $('#save').disabled=$('#printer').disabled=!ok||!n
+ $('#msg').textContent=!ok?'请输入大于零的单价，最多三位整数、两位小数。':!n?'请至少保留一道菜。':'当前显示 '+n+' 项，已填价 '+state.filter(s=>s.price&&!s.off).length+' 项。'
+ if(ok)try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#msg').textContent+=' 本浏览器无法保存，离开前请下载。'}
+}
+$('#items').oninput=refresh
+$('#reset').onclick=()=>{if(confirm('恢复照片价格和全部在售状态？')){controls.forEach(({v,c,g})=>{v.value=cash(+g.dataset.cents);c.checked=false});refresh()}}
+$('#printer').onclick=()=>window.print()
+$('#save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString($('svg'))],{type:'image/svg+xml;charset=utf-8'}));a.download='陶仙居-当日菜单.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+refresh()
+</script></html>
